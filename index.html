@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🕹️ Little Machines — play page!</title>
+<meta name="description" content="Little Machines: free games for little pilots, diggers and builders. Fly planes, dig treasure, bake pizza, paint, explore the world and design dream homes. No accounts, no ads.">
+<meta name="theme-color" content="#6ec1ff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Machines">
+<meta property="og:title" content="Little Machines: games for little pilots, diggers &amp; builders">
+<meta property="og:description" content="Fly planes, drive diggers, bake pizza, paint, explore the world and design dream homes. No accounts, no ads.">
+<meta property="og:url" content="https://ansmou.github.io/">
+<meta property="og:image" content="https://ansmou.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -14,46 +23,92 @@
   header .plane{font-size:2rem;display:inline-block;animation:fly 5s ease-in-out infinite}
   @keyframes fly{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(4deg)}}
   h1{margin:2px 0 2px;font-size:1.9rem;letter-spacing:.5px}
-  .sub{margin:0 0 16px;font-weight:700;color:#3f6a94;font-size:1rem}
+  .sub{margin:0 0 16px;font-weight:700;color:#2f5f8c;font-size:1rem}
   section{margin:0 0 16px}
   h2.cat{display:flex;align-items:center;gap:8px;margin:0;font-size:1.05rem;letter-spacing:.5px;
          border:4px solid #17395c;border-bottom-width:3px;border-radius:18px 18px 0 0;padding:9px 14px;color:#17395c}
   .rows{background:#fff;border:4px solid #17395c;border-top:none;border-radius:0 0 20px 20px;overflow:hidden;
         box-shadow:0 6px 0 rgba(23,57,92,.32)}
-  a.row{display:flex;align-items:center;gap:12px;text-decoration:none;color:#17395c;
-        padding:9px 14px;min-height:58px;background:#fff}
+  /* each game: picture tile, name + progress badge, big PLAY button, and a visible description */
+  a.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon name go" "icon desc desc";
+        column-gap:12px;row-gap:3px;align-items:center;text-decoration:none;color:#17395c;
+        padding:11px 14px;min-height:76px;background:#fff}
   a.row + a.row{border-top:3px solid #e3eef7}
   a.row:active{background:#fff1e3}
-  .row .icon{font-size:1.7rem;line-height:1;flex:0 0 auto}
-  .row .name{flex:1 1 auto;font-weight:700;font-size:1.05rem;line-height:1.2}
-  .row .go{flex:0 0 auto;background:#ff8c42;border:3px solid #17395c;border-radius:999px;
-           padding:5px 14px;font-weight:800;font-size:.9rem;box-shadow:0 3px 0 #b35617}
+  .row .icon{grid-area:icon;width:52px;height:52px;border-radius:14px;background:var(--tint,#e6f3ff);
+             border:2.5px solid rgba(23,57,92,.22);display:flex;align-items:center;justify-content:center;font-size:1.8rem;line-height:1}
+  .row .name{grid-area:name;font-weight:700;font-size:1.05rem;line-height:1.2}
+  .row .desc{grid-area:desc;font-size:.88rem;line-height:1.3;color:#3a6590;font-weight:600}
+  .row .go{grid-area:go;background:#ff8c42;border:3px solid #17395c;border-radius:999px;
+           padding:7px 14px;min-height:44px;display:flex;align-items:center;font-weight:800;font-size:.9rem;box-shadow:0 3px 0 #b35617}
   a.row:active .go{box-shadow:none;transform:translateY(3px)}
-  footer{text-align:center;font-size:.8rem;color:#3f6a94;font-weight:700;padding-top:6px}
+  .badge{display:inline-block;margin-left:6px;background:#fff1d6;border:2px solid #ffb64d;border-radius:999px;
+         padding:0 8px;font-size:.78rem;font-weight:800;vertical-align:middle;white-space:nowrap}
+  .badge[hidden]{display:none}
+  a.row:focus-visible,.cont:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #ff8c42;outline-offset:2px}
+  /* continue where you left off */
+  .cont{display:none;align-items:center;gap:12px;text-decoration:none;color:#17395c;background:#fff;
+        border:4px solid #17395c;border-radius:20px;padding:10px 14px;margin:0 0 18px;min-height:68px;
+        box-shadow:0 6px 0 rgba(23,57,92,.32)}
+  .cont.show{display:flex}
+  .cont .icon{width:48px;height:48px;border-radius:14px;background:#fff1d6;border:2.5px solid rgba(23,57,92,.22);
+              display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+  .cont .t{flex:1;min-width:0;font-weight:800;font-size:1.05rem;line-height:1.2}
+  .cont .t small{display:block;font-weight:700;color:#3a6590;font-size:.84rem}
+  .cont .go{background:#ff8c42;border:3px solid #17395c;border-radius:999px;padding:7px 14px;min-height:44px;
+            display:flex;align-items:center;font-weight:800;font-size:.9rem;box-shadow:0 3px 0 #b35617}
+  /* for parents */
+  details.parents{background:#fff;border:4px solid #17395c;border-radius:20px;padding:0 16px;
+        box-shadow:0 6px 0 rgba(23,57,92,.32);margin:0 0 16px}
+  details.parents summary{cursor:pointer;font-weight:800;font-size:1rem;padding:14px 0;min-height:48px;list-style-position:inside}
+  details.parents p{margin:0 0 12px;font-size:.92rem;line-height:1.45;color:#2d5680;font-weight:600}
+  details.parents button{font-family:inherit;font-weight:800;font-size:.95rem;color:#17395c;background:#ffd166;
+        border:3px solid #17395c;border-radius:999px;padding:10px 18px;min-height:48px;cursor:pointer;
+        box-shadow:0 3px 0 #b88a1f;margin:0 0 12px}
+  details.parents button:active{transform:translateY(3px);box-shadow:none}
+  #exportMsg{min-height:1.2em;color:#17703f}
+  footer{text-align:center;font-size:.85rem;color:#2f5f8c;font-weight:700;padding-top:6px}
+  @media (min-width:760px){
+    .wrap{max-width:1000px}
+    .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+    a.row{box-shadow:inset 0 0 0 1.5px #e3eef7}
+    a.row + a.row{border-top:none}
+    .cont{max-width:520px;margin-left:auto;margin-right:auto}
+    details.parents{max-width:700px;margin-left:auto;margin-right:auto}
+  }
+  @media (prefers-reduced-motion:reduce){header .plane{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="plane">✈️</span>
+    <span class="plane" aria-hidden="true">✈️</span>
     <h1>LITTLE MACHINES</h1>
     <p class="sub">pick a machine and go! 🚦</p>
   </header>
 
+  <a class="cont" id="cont" href="/"><span class="icon" id="contIcon">🕹️</span>
+    <span class="t"><small>Pick up where you left off</small><span id="contName">your last game</span></span>
+    <span class="go">▶ GO</span></a>
+
   <section>
     <h2 class="cat" style="background:#bfe6ff">✈️ SKY GAMES</h2>
     <div class="rows">
-      <a class="row" href="/airport-adventure/" title="Help Maya catch her flight: check-in, security, boarding… and TAKE OFF! You are the pilot.">
-        <span class="icon">✈️</span><span class="name">Airport Adventure</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/airport-adventure/" data-g="airport-adventure">
+        <span class="icon" style="--tint:#d6ecff">✈️</span><span class="name">Airport Adventure<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Help Maya catch her flight: check-in, security, boarding… and TAKE OFF! You are the pilot.</span>
       </a>
-      <a class="row" href="/tower-time/" title="You are the TOWER! Draw flight paths with your finger and land every plane. Mind the wind!">
-        <span class="icon">🗼</span><span class="name">Tower Time</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/tower-time/" data-g="tower-time">
+        <span class="icon" style="--tint:#d8f1d8">🗼</span><span class="name">Tower Time<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">You are the TOWER! Draw flight paths with your finger and land every plane. Mind the wind!</span>
       </a>
-      <a class="row" href="/final-approach/" title="Fly real flight physics! Land the trainer, the airliner or the jet — pilot view or outside view, day or night.">
-        <span class="icon">🛬</span><span class="name">Final Approach</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/final-approach/" data-g="final-approach">
+        <span class="icon" style="--tint:#d6ecff">🛬</span><span class="name">Final Approach<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Fly real flight physics! Land the trainer, the airliner or the jet, pilot view or outside view, day or night.</span>
       </a>
-      <a class="row" href="/sky-captain/" title="Fly your own plane! Take off, turn and climb, chase rainbow hoops over the islands, land on water or runway.">
-        <span class="icon">🛩️</span><span class="name">Sky Captain</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/sky-captain/" data-g="sky-captain">
+        <span class="icon" style="--tint:#e0f0ff">🛩️</span><span class="name">Sky Captain<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Fly your own plane! Take off, turn and climb, chase rainbow hoops over the islands, land on water or runway.</span>
       </a>
     </div>
   </section>
@@ -61,8 +116,9 @@
   <section>
     <h2 class="cat" style="background:#cfe8ff">🔬 PHYSICS LAB</h2>
     <div class="rows">
-      <a class="row" href="/physics-lab/" title="Play, experiment & discover how the world works! 37 interactive physics lessons for ages 8-12, IGCSE foundations.">
-        <span class="icon">🔬</span><span class="name">Physics Lab</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/physics-lab/" data-g="physics-lab">
+        <span class="icon" style="--tint:#dbe7ff">🔬</span><span class="name">Physics Lab<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Play, experiment and discover how the world works! 37 interactive physics lessons for ages 8–12, IGCSE foundations.</span>
       </a>
     </div>
   </section>
@@ -70,11 +126,13 @@
   <section>
     <h2 class="cat" style="background:#f7d9a8">🚜 DIG &amp; BUILD</h2>
     <div class="rows">
-      <a class="row" href="/digger-dock/" title="Drive a real excavator with gear levers! Dig up buried treasure and load the truck.">
-        <span class="icon">🚜</span><span class="name">Digger Dock</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/digger-dock/" data-g="digger-dock">
+        <span class="icon" style="--tint:#ffe9c4">🚜</span><span class="name">Digger Dock<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Drive a real excavator with gear levers! Dig up buried treasure and load the truck.</span>
       </a>
-      <a class="row" href="/excavator-pro/" title="Four real hydraulic levers: boom, stick, bucket and swing! Dig the wall and load the haul truck like a pro.">
-        <span class="icon">🏗️</span><span class="name">Excavator Pro</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/excavator-pro/" data-g="excavator-pro">
+        <span class="icon" style="--tint:#ffe9c4">🏗️</span><span class="name">Excavator Pro<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Four real hydraulic levers: boom, stick, bucket and swing! Dig the wall and load the haul truck like a pro.</span>
       </a>
     </div>
   </section>
@@ -82,11 +140,13 @@
   <section>
     <h2 class="cat" style="background:#c1ecd6">🌍 WORLD EXPLORERS</h2>
     <div class="rows">
-      <a class="row" href="/world-treasures/" title="Explore the world map! Discover which country gives us oil, gold, coffee, diamonds — and deliver them!">
-        <span class="icon">🌍</span><span class="name">World Treasures</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/world-treasures/" data-g="world-treasures">
+        <span class="icon" style="--tint:#d3f0e0">🌍</span><span class="name">World Treasures<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Explore the world map! Discover which country gives us oil, gold, coffee, diamonds, and deliver them!</span>
       </a>
-      <a class="row" href="/earthops-game/" title="Be a resource detective! Track lithium, copper and sunshine on the world map, solve missions, stamp your passport.">
-        <span class="icon">🧭</span><span class="name">EarthOps Kid Atlas</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/earthops-game/" data-g="earthops-game">
+        <span class="icon" style="--tint:#d3f0e0">🧭</span><span class="name">EarthOps Kid Atlas<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Be a resource detective! Track lithium, copper and sunshine on the world map, solve missions, stamp your passport.</span>
       </a>
     </div>
   </section>
@@ -94,23 +154,91 @@
   <section>
     <h2 class="cat" style="background:#f7cfe1">🎨 CREATIVE FUN</h2>
     <div class="rows">
-      <a class="row" href="/modest-atelier/" title="Run a little fashion studio! Style modest looks for real client wishes — colours, fabrics, occasions.">
-        <span class="icon">🧕</span><span class="name">Modest Atelier</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/modest-atelier/" data-g="modest-atelier">
+        <span class="icon" style="--tint:#fbdcea">🧕</span><span class="name">Modest Atelier<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Run a little fashion studio! Style modest looks for real client wishes: colours, fabrics, occasions.</span>
       </a>
-      <a class="row" href="/pizza-pronto/" title="Run your pizzeria! Build pizzas by hand, bake them just right, and deliver before patience runs out.">
-        <span class="icon">🍕</span><span class="name">Pizza Pronto</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/pizza-pronto/" data-g="pizza-pronto">
+        <span class="icon" style="--tint:#ffe3c9">🍕</span><span class="name">Pizza Pronto<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Run your pizzeria! Build pizzas by hand, bake them just right, and deliver before patience runs out.</span>
       </a>
-      <a class="row" href="/paint-create/" title="Look at the picture, then paint it yourself! A friendly art judge gives tips and stars.">
-        <span class="icon">🎨</span><span class="name">Paint &amp; Create</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/paint-create/" data-g="paint-create">
+        <span class="icon" style="--tint:#fbdcea">🎨</span><span class="name">Paint &amp; Create<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Look at the picture, then paint it yourself! A friendly art judge gives tips and stars.</span>
       </a>
-      <a class="row" href="/dream-home/" title="Build a house, pick rooms, furnish and decorate everything your way — sofas, beds, lights, wallpaper, floors and 200+ more!">
-        <span class="icon">🏠</span><span class="name">Dream Home Designer</span><span class="go">▶ PLAY</span>
+      <a class="row" href="/dream-home/" data-g="dream-home">
+        <span class="icon" style="--tint:#f6e6d0">🏠</span><span class="name">Dream Home Designer<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
+        <span class="desc">Build a house, pick rooms, furnish and decorate everything your way: sofas, beds, lights, wallpaper, floors and 200+ more!</span>
       </a>
     </div>
   </section>
 
+  <details class="parents">
+    <summary>👨‍👩‍👧 For parents &amp; grown-ups</summary>
+    <p><b>No accounts and no ads.</b> What the kids make and earn is saved only on this device, in this browser. A few games load fonts, 3D code or map pictures from other websites (Google, Cloudflare, OpenStreetMap, Esri) when they open.</p>
+    <p>Every device keeps its own progress, so a new tablet, or clearing the browser's data, starts fresh. Here you can save a copy of everything on this device to a file, to keep somewhere safe:</p>
+    <button type="button" id="exportBtn">💾 Save a copy of my kids' progress</button>
+    <p id="exportMsg" role="status"></p>
+  </details>
 
   <footer>made with 💛 for little pilots, controllers &amp; builders</footer>
 </div>
+<script>
+(function(){
+  'use strict';
+  /* Read-only: this page only LOOKS at what the games have saved. It never writes to or removes a game's data. */
+  function read(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+  function has(k){try{return localStorage.getItem(k)!==null;}catch(e){return false;}}
+  function plural(n,one,many){return n+' '+(n===1?one:many);}
+  var BADGES={
+    'airport-adventure':function(){var d=read('airportAdventure');return d&&d.flights>0?'🏅 '+plural(d.flights,'flight','flights'):'';},
+    'tower-time':function(){return has('towerTime')?'✓ played':'';},
+    'final-approach':function(){var d=read('finalApproach');return d&&d.landings>0?'🛬 '+plural(d.landings,'landing','landings')+(d.stars?' · ⭐ '+d.stars:''):'';},
+    'sky-captain':function(){var d=read('skyCaptain');return d&&d.stars>0?'⭐ '+d.stars:'';},
+    'physics-lab':function(){var best=0;['A','B','C','D'].forEach(function(p){var d=read('physicsLab_'+p);if(d&&d.lessons)best=Math.max(best,Object.keys(d.lessons).length);});return best>0?'🔬 '+plural(best,'lesson','lessons'):'';},
+    'digger-dock':function(){var d=read('diggerDock');return d&&d.best>1?'⭐ level '+d.best:(d&&d.loads>0?'✓ played':'');},
+    'excavator-pro':function(){var d=read('excavatorPro');return d&&d.best>1?'⭐ level '+d.best:(d?'✓ played':'');},
+    'world-treasures':function(){var d=read('worldTreasures');return d&&d.missions>0?'🧭 '+plural(d.missions,'mission','missions'):(d?'✓ played':'');},
+    'earthops-game':function(){return '';},
+    'modest-atelier':function(){var d=read('modestAtelier');return d&&d.clientN>0?'🧵 '+plural(d.clientN,'client','clients'):(d?'✓ played':'');},
+    'pizza-pronto':function(){var d=read('pizzaPronto');return d&&d.day>1?'📅 day '+d.day:(d?'✓ played':'');},
+    'paint-create':function(){var d=read('paintCreate');return d&&d.gallery&&d.gallery.length?'🖼️ '+plural(d.gallery.length,'painting','paintings'):(d?'✓ played':'');},
+    'dream-home':function(){var d=read('dreamHome_A'),n=d&&d.houses?d.houses.length:0;return n>0?'🏠 '+plural(n,'home','homes'):'';}
+  };
+  var rows=document.querySelectorAll('a.row[data-g]'),games={};
+  Array.prototype.forEach.call(rows,function(a){
+    var g=a.getAttribute('data-g'),nm=a.querySelector('.name'),b=a.querySelector('.badge'),txt='';
+    games[g]={href:a.getAttribute('href'),name:(nm.childNodes[0]||{}).textContent||g,icon:a.querySelector('.icon').textContent};
+    try{txt=BADGES[g]?BADGES[g]():'';}catch(e){}
+    if(txt){b.textContent=txt;b.hidden=false;}
+  });
+  /* "Continue" card: the games note which one was opened last (one extra setting, nothing of the games' own data) */
+  var last=read('lmLast');
+  if(last&&games[last.g]){
+    var c=document.getElementById('cont'),g=games[last.g];
+    c.href=g.href;document.getElementById('contIcon').textContent=g.icon;document.getElementById('contName').textContent=g.name;
+    c.classList.add('show');
+  }
+  /* Save a copy: a read-only download of everything this site has saved on this device */
+  var btn=document.getElementById('exportBtn'),msg=document.getElementById('exportMsg');
+  btn.addEventListener('click',function(){
+    try{
+      var data={},n=0;
+      Object.keys(localStorage).forEach(function(k){
+        if(/_backup_v1$/.test(k))return;
+        data[k]=localStorage.getItem(k);n++;
+      });
+      if(!n){msg.style.color='#2d5680';msg.textContent='Nothing has been saved on this device yet. Play a game first!';return;}
+      var text=JSON.stringify({app:'Little Machines',version:1,exportedAt:new Date().toISOString(),
+        note:'A copy of everything the Little Machines games saved on this device. Keep it somewhere safe.',data:data},null,1);
+      var a=document.createElement('a'),d=new Date().toISOString().slice(0,10);
+      a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+      a.download='little-machines-copy-'+d+'.json';document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+      msg.style.color='#17703f';msg.textContent='✅ Saved a copy of '+plural(n,'item','items')+' ('+Math.max(1,Math.round(text.length/1024))+' KB). Keep the file somewhere safe.';
+    }catch(e){msg.style.color='#b3261e';msg.textContent='Sorry, this browser would not let me make the file.';}
+  });
+})();
+</script>
 </body>
 </html>

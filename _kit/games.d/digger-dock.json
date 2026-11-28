@@ -1,0 +1,8 @@
+{
+  "mute": false,
+  "homeStyle": "left:auto;right:calc(8px + env(safe-area-inset-right,0px))",
+  "themeColor": "#0f2740",
+  "description": "Drive a real excavator with gear levers! Dig up buried treasure and load the truck.",
+  "leaveNote": "Your current dig will stop. Your best level and totals are saved.",
+  "ogImage": "https://ansmou.github.io/og.png"
+}

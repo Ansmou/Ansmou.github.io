@@ -1,0 +1,56 @@
+/* Pizza Pronto: room for the kit's Home (top-left) and Sound (top-right) buttons, 44px touch targets,
+   12px+ text, better contrast, and a visible "more ingredients this way" fade */
+
+/* --- top bar: coins / Day / Shop sit BETWEEN the Home and Sound buttons --- */
+#hud{top:calc(6px + env(safe-area-inset-top,0px));left:calc(56px + env(safe-area-inset-left,0px));
+     right:calc(56px + env(safe-area-inset-right,0px));height:44px}
+.pill{white-space:nowrap}
+#shopBtn{min-width:44px;min-height:44px;padding:6px 14px;font-size:.88rem;white-space:nowrap}
+@media (max-width:350px){
+  .pill{padding:6px 8px;font-size:.82rem}
+  #shopBtn{padding:6px 9px;font-size:.82rem}
+}
+
+/* --- order cards: bigger text, a little wider so it does not wrap much --- */
+#queue{top:calc(54px + env(safe-area-inset-top,0px))}
+.ocard{width:168px}
+.ocard .nm{font-size:.78rem}
+.ocard .req{font-size:.78rem;color:#7a5a30}
+
+/* --- kitchen: shifted down a touch to make room for the taller top bar --- */
+#counter{top:calc(140px + env(safe-area-inset-top,0px))}
+#buildHint{font-size:.8rem}
+#oven{top:calc(146px + env(safe-area-inset-top,0px));width:92px}
+#oven .door{height:38px}
+#ovenBtn{min-height:44px;padding:4px 2px;font-size:.8rem;line-height:1.1}
+
+/* --- ingredient bins --- */
+#binsLabel{font-size:.78rem;letter-spacing:.2px;line-height:1.25;color:#5a3d1c;text-transform:none;margin:0 4px 2px}
+#binRow{padding:9px 4px 6px}
+.bin .nm{font-size:.75rem;letter-spacing:-.2px;text-align:center;line-height:1.1;color:#5a3d1c}
+.bin .cnt{font-size:.75rem;background:#c23a30;top:-8px;right:-3px;padding:1px 7px}
+#bins.more #binRow{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),rgba(0,0,0,.18));
+          mask-image:linear-gradient(90deg,#000 calc(100% - 34px),rgba(0,0,0,.18))}
+
+/* --- buttons: 44px+ hit area; text/fill pairs with 4.5:1 contrast --- */
+#handBtn{min-height:48px;background:linear-gradient(180deg,#468141,#386f34);box-shadow:0 5px 0 #2d5a28}
+#handBtn:active{box-shadow:0 2px 0 #2d5a28}
+.card button{min-height:48px;color:#3f2008;background:linear-gradient(180deg,#ffbc72,#f59a45)}
+.card button.green{color:#fff;background:linear-gradient(180deg,#468141,#386f34);box-shadow:0 4px 0 #2d5a28}
+.card button.green:active{box-shadow:0 1px 0 #2d5a28}
+
+/* --- start card: same words, calmer spacing; the how-to-play lines get their own soft box --- */
+#startOv .card{padding:16px 14px 14px}
+#startOv .card p{margin:4px 0;font-size:.88rem}
+#startOv .card p:nth-of-type(2){text-align:left;background:#fff1d0;border-radius:14px;padding:8px 12px;line-height:1.65;margin:8px 0}
+#startOv .card button{margin-top:6px}
+
+/* --- shop list: readable descriptions; owned items are marked in green instead of being faded --- */
+.shopItem{min-height:56px}
+.shopItem .nm{font-size:.9rem}
+.shopItem .ds{font-size:.78rem;color:#7a5a30}
+.shopItem .pr{font-size:.85rem;color:#93561a}
+.shopItem.owned{opacity:1;background:#eef5e4;border-color:#bcd9a6}
+.shopItem.owned .pr{color:#2f6b2a}
+#mapMsg{font-size:.85rem}

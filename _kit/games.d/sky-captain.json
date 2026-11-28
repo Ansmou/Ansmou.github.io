@@ -1,0 +1,10 @@
+{
+  "mute": true,
+  "saveKeys": [
+    "skyCaptain"
+  ],
+  "themeColor": "#8fd0f5",
+  "description": "Fly your own plane! Take off, turn and climb, chase rainbow hoops over the islands, land on water or runway.",
+  "leaveNote": "Your flight will stop. Your stars and unlocked planes are saved.",
+  "ogImage": "https://ansmou.github.io/og.png"
+}

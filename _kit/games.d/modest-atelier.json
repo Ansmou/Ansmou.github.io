@@ -1,0 +1,10 @@
+{
+  "mute": false,
+  "saveKeys": [
+    "modestAtelier"
+  ],
+  "themeColor": "#f6efe6",
+  "description": "Run a little fashion studio! Style modest looks for real client wishes: colours, fabrics, occasions.",
+  "leaveNote": "Your coins, stars, unlocked pieces and current look are saved. The client you are styling right now will be a new one next time.",
+  "ogImage": "https://ansmou.github.io/og.png"
+}

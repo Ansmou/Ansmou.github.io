@@ -1,0 +1,42 @@
+/* Final Approach (UI/CSS only - nothing in the 3D / flight code is touched):
+   Home (kit, top-left) and sound (top-right) are 44px corner buttons and the gauges sit between them instead of underneath;
+   all HUD/lever text >= 12px; 44px buttons and lever knobs; solid-enough panels behind light text over the changing sky. */
+
+/* --- HUD: gauges centred between the two corner buttons --- */
+#hud{top:calc(8px + env(safe-area-inset-top,0px));left:calc(58px + env(safe-area-inset-left,0px));
+     right:calc(58px + env(safe-area-inset-right,0px));justify-content:center;gap:6px}
+.gauge{background:rgba(10,22,36,.86);padding:3px 7px;min-width:58px}   /* was .72: labels were only ~4.1:1 over a bright sky */
+.gauge .v{font-size:1rem}
+.gauge .l{font-size:.75rem;letter-spacing:.3px;color:#bfe0f5;white-space:nowrap}   /* was 8.8px */
+/* the path chip sits under the gauges: 2 rows on a phone, 1 row on wider screens */
+#pathChip{background:rgba(10,22,36,.86);font-size:.85rem;top:calc(106px + env(safe-area-inset-top,0px));
+          width:max-content;max-width:calc(100vw - 24px);text-align:center}
+@media (min-width:520px){#pathChip{top:calc(66px + env(safe-area-inset-top,0px))}}
+#msg{background:rgba(10,22,36,.88)}
+
+/* --- sound button: 44px, top-right corner (mirrors the kit's Home button at top-left) --- */
+#sndBtn{top:calc(6px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px));
+        width:44px;height:44px;padding:0;font-size:1.3rem;line-height:1;border-radius:50%;
+        background:rgba(10,22,36,.86);border:2px solid rgba(140,190,230,.6)}
+
+/* --- bottom controls --- */
+.lever{width:88px}
+.lever .knob{height:44px;font-size:.85rem}       /* was 42px high / 11.2px text */
+.lever label{display:block;width:fit-content;margin:4px auto 0;padding:2px 8px;border-radius:999px;
+             background:rgba(10,22,36,.82);font-size:.75rem;letter-spacing:.3px;color:#cfe8fa;text-shadow:none}
+.mbtn{min-height:44px;min-width:108px;padding:8px 12px;font-size:.85rem}
+
+/* --- cards --- */
+.card button{background:linear-gradient(180deg,#2a74bd,#1d5a9c);box-shadow:0 4px 0 #123f6e;min-height:48px;font-size:1rem}   /* white text: was 2.3-3.8:1 */
+.planeCard .ds{font-size:.8rem;color:#3f5f7d}
+/* locked planes: grey card + padlock text instead of fading all the text */
+.planeCard.locked{opacity:1;background:#e7edf4;border-color:#c3d0de}
+.planeCard.locked .nm,.planeCard.locked .ds{color:#44566a}
+.planeCard.locked .ic{opacity:.45;filter:grayscale(.8)}
+
+/* the welcome / tip bubble used to sit in the middle of the screen, right on top of the plane */
+#msg{top:calc(150px + env(safe-area-inset-top,0px))}
+@media (min-width:520px){#msg{top:calc(112px + env(safe-area-inset-top,0px))}}
+
+/* the attitude dial sat in the middle of the screen, on top of the plane (outside view) and the runway ahead (pilot view): tucked to the left */
+#adi{left:62px;transform:translate(-50%,-50%) scale(.8)}

@@ -1,0 +1,47 @@
+/* Excavator Pro: Home sits under the task box (left column), sound button and chips are right-aligned,
+   44px touch targets, text at least 12px, steadier lever console, start card with the saved record */
+#task{left:calc(8px + env(safe-area-inset-left,0px))}
+#task .big{font-size:.95rem}
+#task .sub{font-size:.8rem}
+#steps{right:calc(8px + env(safe-area-inset-right,0px))}
+.schip{font-size:.8rem;line-height:1.2;opacity:1;background:#e8f0f8;color:#3b5878;border-color:#7f98b3;text-align:center}
+.schip.on{color:#17395c;border-color:#17395c}
+#snd{top:calc(42px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));
+     min-width:44px;min-height:44px;padding:4px 10px;font-size:1.15rem;border-radius:14px}
+/* narrow phones: the three step chips stack so they never run into the task box */
+@media (max-width:430px){
+  #steps{flex-direction:column;align-items:flex-end;gap:3px}
+  .schip{min-width:84px}
+  #snd{top:calc(98px + env(safe-area-inset-top,0px))}
+}
+#tutCard .txt b{color:#c62839}
+
+/* lever console: 12px+ labels with room for two lines, slightly taller so the slots keep their travel */
+#console{height:calc(206px + env(safe-area-inset-bottom,0px));padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+.hlever label,.lever label{font-size:.8rem;letter-spacing:.3px;line-height:1.2;text-align:center}
+.lever label{min-height:2.8em;padding:3px 2px 1px}
+.hlever .hslot::before,.hlever .hslot::after,.lever .slot::before,.lever .slot::after{font-size:12px}
+/* wide screens: keep the three levers together instead of far apart */
+@media (min-width:760px) and (min-height:521px){
+  #vRow{width:100%;max-width:640px;margin:0 auto}
+}
+/* landscape phones: swing slider on the left, the three levers on the right, so the scene keeps more height */
+@media (orientation:landscape) and (max-height:520px){
+  #console{height:calc(150px + env(safe-area-inset-bottom,0px));flex-direction:row;align-items:stretch;gap:12px;
+           padding:6px calc(12px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px))}
+  #swingRow{flex:0 0 42%;align-items:center}
+  #vRow{flex:1;min-width:0}
+}
+
+/* start / result cards: bigger buttons, scroll instead of overflowing on short screens */
+.ov{overflow-y:auto}
+.card{margin:auto}
+.card button{min-height:48px;display:block;margin-left:auto;margin-right:auto}
+#saveLine{font-size:.9rem;color:#3f6a94}
+@media (max-height:520px){
+  .card{padding:10px 14px 12px}
+  .card h1{font-size:1.15rem;margin-bottom:4px}
+  .card p{margin:3px 0;font-size:.85rem;line-height:1.3}
+  .card .stars{margin:2px 0}
+  .card button{min-height:44px;padding:6px 20px;margin-top:6px}
+}

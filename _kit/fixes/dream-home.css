@@ -1,0 +1,7 @@
+/* Dream Home: 44px touch targets and slightly larger small text (its Home link lives in the gallery bar) */
+.ibtn{min-height:44px;padding:6px 10px;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center}
+#galBar{gap:6px}
+.pill{font-size:.85rem}
+.abtn,.card button{min-height:48px}
+.card .x{min-width:44px;min-height:44px}
+.houseCard .meta{font-size:.7rem}

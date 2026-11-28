@@ -1,0 +1,62 @@
+/* Physics Lab: 44px touch targets, text >= 12px, stronger caption/button contrast, room for the kit's Home button. */
+
+/* ---------- headers: first row leaves a 44px slot under the Home button ---------- */
+.bar{padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+.bar::before{content:'';flex:0 0 44px;height:44px}
+.pill{font-size:.82rem}
+.ibtn{font-size:.82rem;min-width:44px;min-height:44px;padding:6px 12px;white-space:nowrap;flex-shrink:0}
+@media (max-width:380px){
+  .pill{font-size:.76rem;padding:5px 9px}
+  .ibtn{font-size:.76rem;padding:6px 9px}
+}
+/* chapter / lesson headers stay on one row; a long title wraps inside its pill instead of pushing buttons around */
+#chScr .bar,#lesScr .bar{flex-wrap:nowrap}
+#chTitle,#lesTitle{white-space:normal;line-height:1.2;min-width:0;flex:0 1 auto}
+#chScr{overflow-y:auto}
+
+/* ---------- dashboard / lesson cards ---------- */
+.chCard h2{font-size:1.05rem}
+.chCard p{font-size:.85rem;color:#4a6a88}
+.chCard .meta{font-size:.8rem;color:#4a6f85}
+.lsCard .nm{font-size:.82rem}
+.lsCard .st{font-size:.85rem}
+
+/* ---------- lesson screen ---------- */
+.stepTag{font-size:.75rem}
+.ctl{padding:4px 10px}
+.ctl label{font-size:.8rem}
+.ctl .val{font-size:.85rem}
+.ctl input[type=range]{height:44px;margin:0}
+.abtn{font-size:1rem;min-height:48px;background:linear-gradient(180deg,#2f78bd,#245f9a);box-shadow:0 4px 0 #1b4a7a}
+.abtn:active{box-shadow:0 1px 0 #1b4a7a}
+.abtn.green{background:linear-gradient(180deg,#4a8340,#35692f);box-shadow:0 4px 0 #264f22}
+.abtn.green:active{box-shadow:0 1px 0 #264f22}
+.qopt{min-height:44px;padding:10px 12px}
+
+/* ---------- pop-ups ---------- */
+.card .x{top:6px;right:6px;width:44px;height:44px;padding:0;font-size:1.1rem}
+.card .x + h1{padding:0 36px}
+.profBtn small{font-size:.8rem;color:#4a6f85}
+.mapRow{font-size:.8rem}
+.tag{font-size:.75rem}
+.tag.f{color:#2f6a22}
+.tag.l{color:#666}
+#parentBody [style*="font-size:.7"]{font-size:.8rem!important}
+#parentOv .ibtn{margin:3px 2px}
+#resetBtn{color:#8f4a3a!important}
+/* keep pop-ups clear of the Home button on narrow screens */
+@media (max-width:540px){
+  .ov{padding-top:62px}
+  .card{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px)}
+}
+
+/* ---------- big screens: use the width instead of one long column ---------- */
+@media (min-width:900px){
+  #chapters{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;width:100%;max-width:1120px;margin:0 auto}
+  #lessonsRow{width:100%;max-width:960px;margin:0 auto}
+  .lsCard{width:150px}
+}
+
+/* DATA SAFETY: the Parent screen's "Import" (overwrites a child's lessons) and "Reset this child" (wipes them)
+   are hidden so nobody can lose progress by accident. "Export progress" (read-only) stays. */
+#importBtn,#resetBtn,#importFile{display:none!important}

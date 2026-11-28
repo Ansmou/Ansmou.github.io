@@ -1,0 +1,17 @@
+/* Airport Adventure: room for the Home button, 44px touch targets, and a much bigger picture on phones held sideways */
+header{padding-left:54px}
+.tools button{min-height:44px;min-width:44px}
+button.ctl{min-height:44px}
+#panelClose{min-width:44px;min-height:44px}
+#overlay button,.xmCard button{min-height:48px}
+@media (max-height:520px) and (max-width:980px){
+  /* one slim top row: hint on the left, buttons on the right (the title is hidden to give the scene room) */
+  #app{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-items:start}
+  header{display:contents}
+  header h1{display:none}
+  .tools{grid-column:2;grid-row:1;display:flex;gap:6px;align-self:center}
+  .tools button{margin:0;padding:4px 10px;font-size:.8rem}
+  #hint{grid-column:1;grid-row:1;margin:3px 0 3px 52px;padding:6px 10px;font-size:.82rem;min-height:44px;box-sizing:border-box}
+  #main{grid-column:1 / -1;grid-row:2}
+  svg#scene{height:calc(100vh - 88px);min-height:180px}
+}

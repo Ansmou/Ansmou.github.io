@@ -1,0 +1,10 @@
+{
+  "mute": true,
+  "saveKeys": [
+    "pizzaPronto"
+  ],
+  "themeColor": "#f3e3c3",
+  "description": "Run your pizzeria! Build pizzas by hand, bake them just right, and deliver before patience runs out.",
+  "leaveNote": "Your coins, recipes, upgrades and day number are saved. If you leave in the middle of a day, that day starts again next time.",
+  "ogImage": "https://ansmou.github.io/og.png"
+}

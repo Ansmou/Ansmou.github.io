@@ -1,0 +1,10 @@
+{
+  "mute": false,
+  "themeColor": "#0c1c2e",
+  "description": "Fly real flight physics! Land the trainer, the airliner or the jet, pilot view or outside view, day or night.",
+  "leaveNote": "Your current approach will stop. Your landings and stars are saved.",
+  "saveKeys": [
+    "finalApproach"
+  ],
+  "ogImage": "https://ansmou.github.io/og.png"
+}

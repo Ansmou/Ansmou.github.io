@@ -1,0 +1,56 @@
+/* World Treasures: Home + sound live in a right-hand column (right 6px), the HUD and tab row stop 62px short of it.
+   Tabs wrap (2x2 on phones) so nothing is cut off; 44px targets; 12px+ text; readable contrast */
+#hud{left:calc(10px + env(safe-area-inset-left,0px));right:calc(62px + env(safe-area-inset-right,0px));
+     justify-content:flex-start;pointer-events:none}
+@media (max-width:400px){.pill{padding:5px 9px;font-size:.8rem}}
+#modeBtns{left:calc(10px + env(safe-area-inset-left,0px));
+          max-width:calc(100vw - 72px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));flex-wrap:wrap}
+.mbtn{min-height:44px;min-width:44px;padding:5px 13px;font-size:.84rem;line-height:1.1;
+      display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.mbtn.on{color:#102a3a}
+#mission{top:calc(100px + env(safe-area-inset-top,0px))}
+@media (max-width:600px){
+  #modeBtns{display:grid;grid-template-columns:1fr 1fr;
+            width:calc(100vw - 72px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+  #modeBtns .mbtn{width:100%}
+  #mission{top:calc(152px + env(safe-area-inset-top,0px))}
+}
+/* zoom buttons: 48px, with a gap between them */
+#zIn,#zOut{right:calc(10px + env(safe-area-inset-right,0px))!important;width:48px;height:48px;padding:0;font-size:1.1rem}
+
+/* country card */
+#card{bottom:calc(14px + env(safe-area-inset-bottom,0px));
+      max-height:calc(100vh - 118px);max-height:calc(100dvh - 118px);overflow-y:auto}
+#card .head{padding-right:44px}
+#cardClose{min-width:44px;min-height:44px;top:4px;right:6px;font-size:1rem}
+#card .cont{font-size:.78rem;color:#46718a}
+.resChip{font-size:.82rem;min-height:30px}
+#card .fact{font-size:.86rem}
+#card .why{font-size:.8rem;color:#46718a}
+
+/* mission banner */
+#mission .mtxt{font-size:.9rem}
+#mission .mtxt b{color:#bf3d14}
+#mission .hint{font-size:.82rem;color:#8a4f08}
+
+/* atlas: names at 12px+, locked cards stay readable (only the picture fades) */
+#atlasX{min-width:44px;min-height:44px;top:6px!important;right:6px!important}
+#atlasCard .pct{font-size:.82rem;color:#46718a}
+.sect{font-size:.78rem;color:#46718a}
+.grid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.stick{opacity:1;padding:7px 2px;background:#f2f7f9;border-color:#d4e4eb}
+.stick.on{background:#fff9ec;border-color:#f2a33c}
+.stick:not(.on) .ic{opacity:.4;filter:grayscale(1)}
+.stick .nm{font-size:.76rem;line-height:1.15;color:#28516b;overflow-wrap:anywhere}
+.stick:not(.on) .nm{color:#46718a}
+@media (max-width:560px){
+  /* keep the Atlas card clear of the Home / sound buttons in the top-right corner */
+  #atlasOv{padding-top:calc(108px + env(safe-area-inset-top,0px))}
+  #atlasCard{max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px)}
+}
+
+/* buttons: dark text on the orange / green fills (white on orange was about 2:1), bigger hit area */
+.card button,#atlasClose{color:#102a3a;min-height:48px}
+
+/* start / result cards: always fit the screen (they scroll inside themselves on short screens) */
+.card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}

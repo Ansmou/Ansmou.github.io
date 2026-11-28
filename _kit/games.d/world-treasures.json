@@ -1,0 +1,12 @@
+{
+  "mute": true,
+  "homeStyle": "left:auto;right:calc(6px + env(safe-area-inset-right,0px))",
+  "muteStyle": "top:calc(56px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px))",
+  "themeColor": "#d8ecf4",
+  "description": "Explore the world map! Discover which country gives us oil, gold, coffee, diamonds, and deliver them!",
+  "leaveNote": "Your Atlas, coins and missions are saved. A mission you are in the middle of will stop.",
+  "saveKeys": [
+    "worldTreasures"
+  ],
+  "ogImage": "https://ansmou.github.io/og.png"
+}

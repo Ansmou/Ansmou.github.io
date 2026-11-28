@@ -1,0 +1,49 @@
+/* Tower Time: 44px pause/sound buttons, 12px+ text, darker hint highlight, Home at the bottom-left (never on the top bar).
+   Wide screens (desktop / landscape phone): the play area is a 1:2 column that is already as tall as the window,
+   so the scores + buttons move into the empty space beside it and cards/overlays use the whole window. */
+
+/* --- top bar --- */
+#topbar{background-color:rgba(255,255,255,.9)}   /* solid fallback under the gradient: the title is dark navy on near-white, ~10:1 */
+#topbar .logo{flex:none}
+.chips{display:grid;grid-template-columns:repeat(2,auto);gap:4px 5px;justify-content:center;flex:1}
+.chip{font-size:.8rem;padding:3px 8px;text-align:center}
+.tools{flex:none}
+.tools button{min-width:44px;min-height:44px;font-size:1.1rem;line-height:1;padding:4px 8px}
+#toasts{top:72px}
+.toast{font-size:.85rem}
+
+/* --- bottom: hint leaves room for Home (kit button, bottom-left) --- */
+#lmHome{top:auto;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+#hint{left:58px;font-size:.88rem}
+#hint b{color:#c1121f}   /* was #e63946 (4.2:1 on white) */
+
+/* --- cards / overlays --- */
+.ov{overflow:auto;align-items:center;align-items:safe center}
+.card button{min-height:48px}
+#saveLine{text-align:center;white-space:pre-line;font-size:.9rem;font-weight:800;color:#3f6a94;margin:8px 0 0}
+
+/* --- short screens (landscape phones): keep the start card and its button on screen --- */
+@media (max-height:520px){
+  .card{padding:12px 16px 14px}
+  .card h1{font-size:1.1rem;margin-bottom:4px}
+  .card p{margin:4px 0;font-size:.85rem;line-height:1.4}
+  .card button{min-height:44px;padding:8px 22px;font-size:1.05rem;margin-top:8px}
+}
+
+/* --- wide screens: scores/buttons beside the column, overlays over the whole window --- */
+@media (min-aspect-ratio:3/2) and (min-width:560px){
+  #topbar{position:fixed;top:12px;bottom:auto;left:auto;right:calc(50% + (100dvh - 16px)/4 + 14px);
+          width:176px;flex-direction:column;align-items:stretch;gap:8px;padding:10px;
+          background:#fff;border:3px solid #17395c;border-radius:18px;box-shadow:0 5px 0 rgba(23,57,92,.35)}
+  #topbar .logo{margin:0;text-align:center;font-size:1rem}
+  .chips{flex:none}
+  .tools{justify-content:center;gap:8px}
+  #toasts{top:10px}
+  #hint{left:8px}
+  #lmHome{left:auto;right:calc(50% + (100dvh - 16px)/4 + 14px);bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .ov{position:fixed}
+  .card{max-width:480px}
+}
+@media (min-aspect-ratio:3/2) and (max-height:520px){
+  #hint{font-size:.8rem;padding:5px 8px;bottom:6px}
+}

@@ -1,0 +1,8 @@
+{
+  "mute": false,
+  "homeStyle": "top:calc(66px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px))",
+  "themeColor": "#0f2740",
+  "description": "Four real hydraulic levers: boom, stick, bucket and swing! Dig the wall and load the haul truck like a pro.",
+  "leaveNote": "Your current shift will stop. Your best level and bucket total are saved.",
+  "ogImage": "https://ansmou.github.io/og.png"
+}

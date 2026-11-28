@@ -1,0 +1,19 @@
+/* Sky Captain: Home + mute buttons in free spots, 44px buttons, readable labels, and a landscape layout */
+#lmHome{top:calc(46px + env(safe-area-inset-top,0px));left:8px}
+#lmMute{top:calc(46px + env(safe-area-inset-top,0px));right:8px}
+#guide{max-width:calc(100% - 124px);font-size:1rem}
+.pill,#hoops{font-size:.9rem}
+#tgtDist{font-size:.82rem}
+.mbtn{min-height:44px;font-size:.9rem}
+/* control labels were white on a light sky (about 1.7:1): dark text with a white halo reads on any background */
+#speedLbl,#joyHint,#thrLbl{font-size:.8rem;color:#0f3550;text-shadow:0 0 4px #fff,0 0 3px #fff,0 0 2px #fff}
+.card button{min-height:48px}
+.card p{font-size:.92rem}
+.mission .ds{font-size:.82rem}
+/* phones held sideways: the speed gauge used to sit off the top of the screen */
+@media (max-height:520px){
+  #speedo{left:176px;bottom:calc(18px + env(safe-area-inset-bottom));height:110px}
+  #speedLbl{left:176px;bottom:calc(132px + env(safe-area-inset-bottom))}
+  #btnCol{bottom:auto;top:calc(46px + env(safe-area-inset-top))}
+  #lmMute{right:116px}
+}

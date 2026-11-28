@@ -1,0 +1,8 @@
+/* Digger Dock: sound button no longer sits on top of the HUD; bigger touch targets and text */
+#snd{left:auto;right:calc(60px + env(safe-area-inset-right,0px));top:calc(6px + env(safe-area-inset-top,0px));
+     transform:none;min-width:44px;min-height:44px;font-size:1.05rem;border-radius:14px}
+#task{top:calc(10px + env(safe-area-inset-top,0px));max-width:calc(100vw - 132px);padding:8px 10px}
+#task .sub{font-size:.8rem;white-space:nowrap}
+#hint{font-size:.95rem;padding:9px 12px}
+.card button{min-height:48px}
+#saveLine{font-size:.9rem;color:#3f6a94}

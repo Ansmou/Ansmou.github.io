@@ -1,0 +1,83 @@
+/* Modest Atelier: one tidy top bar (Home | coins+stars | ... | Clients | My Studio | Sound) that the client
+   brief no longer covers, 44px touch targets, 12px+ text, better contrast, and a sensible desktop layout
+   (mannequin on the left, the pieces panel on the right) */
+
+/* --- top bar --- */
+#hud{top:calc(10px + env(safe-area-inset-top,0px));left:calc(56px + env(safe-area-inset-left,0px));right:auto;
+     min-height:36px;align-items:center;gap:6px;padding:0 10px;background:rgba(255,252,246,.92);
+     border:2px solid #d9c8b0;border-radius:999px;box-shadow:0 2px 8px rgba(90,70,50,.12)}
+.pill{background:none;border:0;box-shadow:none;padding:2px 0;white-space:nowrap}
+.pill+.pill{padding-left:10px;border-left:2px solid #e3d5bf;border-radius:0}
+#modeBtns{top:calc(6px + env(safe-area-inset-top,0px));left:auto;right:calc(56px + env(safe-area-inset-right,0px));
+          gap:4px;z-index:35}
+.modeBtn{min-width:60px;min-height:44px;padding:3px 7px;font-size:.78rem;line-height:1.15;text-align:center}
+.modeBtn.on{background:#4d7746;border-color:#4d7746}
+#sndBtn{top:calc(6px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px));
+        width:44px;height:44px;padding:0;font-size:1.2rem;line-height:1;display:flex;align-items:center;
+        justify-content:center;z-index:35}
+@media (max-width:370px){
+  #hud{gap:4px;padding:0 8px}
+  .pill+.pill{padding-left:6px}
+  .modeBtn{min-width:56px;padding:3px 5px}
+}
+
+/* --- client brief sits UNDER the top bar; the scene starts below the bar so the head is never covered --- */
+#brief{top:calc(56px + env(safe-area-inset-top,0px));width:min(360px,calc(100vw - 20px));padding:8px 12px}
+#brief .brieff{font-size:.8rem;line-height:1.3}
+#brief .brieff b{color:#8a5a3f}
+#scene{top:calc(50px + env(safe-area-inset-top,0px));height:calc(100% - 50px - env(safe-area-inset-top,0px))}
+
+/* --- bottom sheet: 44px tabs/colours/button, 12px+ text --- */
+#sheet{padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+#tabs{gap:5px;margin-bottom:4px;flex-wrap:wrap}
+.tab{min-width:56px;min-height:44px;padding:5px 12px;font-size:.85rem}
+.tab.on{background:#a85a66;border-color:#a85a66}
+.rowLabel{font-size:.78rem;letter-spacing:.4px;line-height:1.2;color:#7a6650;margin:2px 0}
+#items{padding:7px 3px 4px}
+#chips{padding:2px 3px 4px}
+.item{width:78px}
+.item .nm{font-size:.78rem}
+.item .lk{font-size:.75rem;top:-6px;color:#5a4a3a}
+.item.locked{opacity:1;background:#f3ece0;border-style:dashed}
+.item.locked .em{opacity:.65;filter:grayscale(.6)}
+#items.more,#chips.more{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),rgba(0,0,0,.2));
+          mask-image:linear-gradient(90deg,#000 calc(100% - 30px),rgba(0,0,0,.2))}
+.chip{height:44px;min-height:44px;min-width:44px}
+.chip .dot{width:26px;height:26px}
+.chip .pnm{font-size:.78rem}
+#present{min-height:46px;padding:0;margin-top:6px;background:linear-gradient(180deg,#b05a66,#9c4a57);
+         box-shadow:0 4px 0 #7c3a46}
+/* short phones: the two small headings go (still there for screen readers) so the mannequin's shoes stay visible */
+@media (max-height:740px){
+  .rowLabel{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);
+            white-space:nowrap}
+}
+
+/* --- overlay cards --- */
+.card button{min-height:48px;background:linear-gradient(180deg,#55804e,#46703f);box-shadow:0 4px 0 #2f5230}
+.card button:active{box-shadow:0 1px 0 #2f5230}
+#resTip{font-size:.85rem;color:#7f4f35}
+
+/* --- wide / landscape windows (desktop, tablet landscape, landscape phone): the mannequin on the left, the
+       pieces sheet becomes a side panel on the right; everything stays inside a centred stage --- */
+@media (orientation:landscape) and (min-aspect-ratio:11/10){
+  :root{--panel-w:clamp(350px,38vw,440px)}
+  #stage{width:min(100vw,1100px);box-shadow:0 0 40px rgba(90,70,50,.18)}
+  #scene{width:calc(100% - var(--panel-w))}
+  #brief{left:calc((100% - var(--panel-w)) / 2)}
+  .ownerSay{bottom:16px}
+  #sheet{top:0;left:auto;width:var(--panel-w);padding:58px 14px 14px;overflow-y:auto;overscroll-behavior:contain;
+         border-top:0;border-left:3px solid #d9c8b0;border-radius:22px 0 0 22px;box-shadow:-8px 0 24px rgba(90,70,50,.12)}
+}
+@media (orientation:landscape) and (min-aspect-ratio:11/10) and (min-height:640px){
+  #items,#chips{flex-wrap:wrap;overflow:visible;row-gap:10px}
+  .rowLabel{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:8px 0 3px}
+}
+/* landscape phone: tighter tabs, and the client brief moves to the free space left of the mannequin */
+@media (orientation:landscape) and (min-aspect-ratio:11/10) and (max-height:520px){
+  .tab{min-width:48px;padding:5px 8px}
+}
+@media (orientation:landscape) and (min-aspect-ratio:11/10) and (max-height:520px) and (min-width:760px){
+  #brief{left:6px;transform:none;width:185px}
+}

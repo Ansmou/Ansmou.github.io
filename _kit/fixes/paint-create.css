@@ -1,0 +1,83 @@
+/* Paint & Create: 44px touch targets, text >= 12px, readable captions, room for the kit's Home / sound buttons.
+   Body classes inPaint / ovOpen are set by a tiny observer at the end of the game script. */
+
+/* ---------- header bars ---------- */
+.bar{padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+.pill{font-size:.85rem}
+.ibtn{font-size:.85rem;min-width:44px;min-height:44px;padding:5px 14px}
+#bestPill{white-space:nowrap}
+#chTitle{min-width:0;line-height:1.2}
+/* map header: Home button on the left, sound button on the right, content lines up with the tiles on wide screens */
+#mapBar{padding-left:max(calc(62px + env(safe-area-inset-left,0px)),calc((100vw - 920px)/2));
+        padding-right:max(calc(62px + env(safe-area-inset-right,0px)),calc((100vw - 920px)/2))}
+@media (max-width:479px){#mapBar .ttl{display:none}}
+@media (max-width:360px){#mapBar .pill,#mapBar .ibtn{padding-left:9px;padding-right:9px}}
+/* the painting header used to float over the reference picture: now it takes its own row */
+#paintScr .bar{position:relative;flex:0 0 auto}
+
+/* ---------- map screen ---------- */
+#mapScr{padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
+#mapScr>*{margin-left:auto;margin-right:auto;max-width:920px}
+.lvlHead{font-size:1.05rem}
+.lvlHead small{font-size:.8rem;color:#6a5640}
+.chTile .num{font-size:.75rem;background:#4f7a44;padding:2px 7px}
+.chTile .t{font-size:.78rem;margin-top:4px}
+.chTile .st{font-size:.85rem}
+.chTile.next::after{font-size:.75rem;padding:2px 7px}
+/* locked tiles: fade the picture only, keep the title readable, add a padlock */
+.chTile.locked{opacity:1;filter:none;background:#f6efe3;border-color:#e0d2bd}
+.chTile.locked .thumb{opacity:.4;filter:grayscale(.5)}
+.chTile.locked .t{color:#6a5640}
+.chTile.locked::before{content:'🔒';position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;
+  background:rgba(255,253,248,.92);display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:1}
+.ach{font-size:.8rem;color:#6a5640;padding:5px 10px}
+@media (min-width:700px){
+  .chGrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+  .lvlHead{font-size:1.15rem}
+  .chTile .num{font-size:.8rem}
+  .chTile .t{font-size:.9rem}
+  .chTile .st{font-size:1rem}
+  .chTile.next::after{font-size:.8rem}
+}
+
+/* ---------- painting screen ---------- */
+#refLbl{font-size:.78rem;color:#6a5640}
+.tool{min-width:44px;height:44px}
+.tool.sz{font-size:.85rem}
+#palette{gap:10px}
+/* swatches stay 34px to look at, but the tappable area is 44px */
+.swatch::before{content:'';position:absolute;inset:-8px}
+#submitBtn{min-height:48px;background:linear-gradient(180deg,#a85a68,#8f4553);box-shadow:0 5px 0 #6f3340}
+#submitBtn:active{box-shadow:0 2px 0 #6f3340}
+@media (max-height:700px) and (orientation:portrait){#refBox{width:76px;height:76px}}
+
+/* Home / sound buttons while painting: beside the reference picture, clear of the header and the toolbar */
+body.inPaint:not(.ovOpen) #lmHome{top:calc(66px + env(safe-area-inset-top,0px))!important;left:calc(8px + env(safe-area-inset-left,0px))!important}
+body.inPaint:not(.ovOpen) #lmMute{top:calc(66px + env(safe-area-inset-top,0px))!important;right:calc(8px + env(safe-area-inset-right,0px))!important}
+
+/* phone held sideways: reference on the left, canvas in the middle, tools on the right */
+@media (orientation:landscape) and (max-height:520px){
+  #paintScr.show{display:grid;grid-template-columns:calc(116px + env(safe-area-inset-left,0px)) minmax(0,1fr) calc(292px + env(safe-area-inset-right,0px));grid-template-rows:auto minmax(0,1fr)}
+  #paintScr .bar{grid-column:1/-1;grid-row:1}
+  #refWrap{grid-column:1;grid-row:2;align-self:start;padding-left:env(safe-area-inset-left,0px)}
+  #canvasWrap{grid-column:2;grid-row:2;min-width:0}
+  #tools{grid-column:3;grid-row:2;min-height:0;overflow-y:auto;padding-top:0;padding-right:calc(8px + env(safe-area-inset-right,0px))}
+  body.inPaint:not(.ovOpen) #lmHome{top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;left:calc(8px + env(safe-area-inset-left,0px))!important}
+  body.inPaint:not(.ovOpen) #lmMute{top:auto!important;right:auto!important;bottom:calc(60px + env(safe-area-inset-bottom,0px))!important;left:calc(8px + env(safe-area-inset-left,0px))!important}
+}
+
+/* ---------- pop-up cards ---------- */
+.card button{min-height:48px;padding:10px 20px;font-size:.95rem;background:linear-gradient(180deg,#4a8340,#35692f);box-shadow:0 4px 0 #264f22}
+.card button.alt{background:linear-gradient(180deg,#f0a05a,#dd7f3c);color:#3a2008;box-shadow:0 4px 0 #b55f22}
+.card .x{top:6px;right:6px;width:44px;height:44px;min-height:44px;padding:0;margin:0;font-size:1.1rem;box-shadow:none;color:#6b5b4a}
+.card .x + h1{padding:0 36px}
+.hints{font-size:.82rem}
+.fbPos,.fbTip{font-size:.84rem}
+#scoreDial .d{font-size:.75rem;color:#6a5640}
+.gItem .t{font-size:.75rem}
+.gEmpty{font-size:.85rem;color:#6a5640}
+/* keep pop-ups clear of the Home / sound buttons on narrow screens */
+@media (max-width:500px){
+  .ov{padding-top:62px}
+  .card{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px)}
+}

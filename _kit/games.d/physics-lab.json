@@ -1,0 +1,11 @@
+{
+  "mute": false,
+  "homeStyle": "top:calc(8px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))",
+  "themeColor": "#eef4fb",
+  "description": "Play, experiment and discover how the world works! 37 interactive physics lessons for ages 8-12, IGCSE foundations.",
+  "leaveNote": "The lesson you are in will stop. The stars and discoveries you have already earned are saved for each explorer.",
+  "savePrefixes": [
+    "physicsLab_"
+  ],
+  "ogImage": "https://ansmou.github.io/og.png"
+}
