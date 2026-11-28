@@ -118,7 +118,7 @@
     <div class="rows">
       <a class="row" href="/physics-lab/" data-g="physics-lab">
         <span class="icon" style="--tint:#dbe7ff">🔬</span><span class="name">Physics Lab<span class="badge" hidden></span></span><span class="go">▶ PLAY</span>
-        <span class="desc">Play, experiment and discover how the world works! 37 interactive physics lessons for ages 8–12, IGCSE foundations.</span>
+        <span class="desc">Play, discover and collect science words! Short experiments, stories and word games covering all of IGCSE Physics, for ages 8–12.</span>
       </a>
     </div>
   </section>
@@ -195,7 +195,7 @@
     'tower-time':function(){return has('towerTime')?'✓ played':'';},
     'final-approach':function(){var d=read('finalApproach');return d&&d.landings>0?'🛬 '+plural(d.landings,'landing','landings')+(d.stars?' · ⭐ '+d.stars:''):'';},
     'sky-captain':function(){var d=read('skyCaptain');return d&&d.stars>0?'⭐ '+d.stars:'';},
-    'physics-lab':function(){var best=0;['A','B','C','D'].forEach(function(p){var d=read('physicsLab_'+p);if(d&&d.lessons)best=Math.max(best,Object.keys(d.lessons).length);});return best>0?'🔬 '+plural(best,'lesson','lessons'):'';},
+    'physics-lab':function(){var disc=0,words=0;['A','B'].forEach(function(p){var d=read('plabV2_'+p);if(d&&d.disc)disc=Math.max(disc,Object.keys(d.disc).length);if(d&&d.words)words=Math.max(words,Object.keys(d.words).length);});return disc>0||words>0?'📚 '+plural(words,'word','words')+' · 🔬 '+plural(disc,'discovery','discoveries'):'';},
     'digger-dock':function(){var d=read('diggerDock');return d&&d.best>1?'⭐ level '+d.best:(d&&d.loads>0?'✓ played':'');},
     'excavator-pro':function(){var d=read('excavatorPro');return d&&d.best>1?'⭐ level '+d.best:(d?'✓ played':'');},
     'world-treasures':function(){var d=read('worldTreasures');return d&&d.missions>0?'🧭 '+plural(d.missions,'mission','missions'):(d?'✓ played':'');},
