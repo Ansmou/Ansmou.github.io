@@ -1,0 +1,11 @@
+{
+  "mute": true,
+  "homeStyle": "top:calc(8px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))",
+  "themeColor": "#ffd9a0",
+  "description": "Preview: a story-first look for Physics Lab. Khala Zara's rooftop workshop, where science is an adventure.",
+  "leaveNote": "This is a preview. Nothing you do here changes your real Physics Lab progress.",
+  "savePrefixes": [
+    "plabNext_"
+  ],
+  "ogImage": "https://ansmou.github.io/og.png"
+}

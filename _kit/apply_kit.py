@@ -7,7 +7,7 @@ KIT = os.path.dirname(os.path.abspath(__file__))
 read = lambda p: open(p, encoding="utf-8").read()
 
 JS, CSS = read(os.path.join(KIT, "lm-kit.js")), read(os.path.join(KIT, "lm-kit.css"))
-GAMES = {f[:-5]: json.load(open(os.path.join(KIT, "games.d", f), encoding="utf-8"))
+GAMES = {f[:-5].replace("+", "/"): json.load(open(os.path.join(KIT, "games.d", f), encoding="utf-8"))
          for f in sorted(os.listdir(os.path.join(KIT, "games.d"))) if f.endswith(".json")}
 SITE = "https://ansmou.github.io"
 
@@ -52,7 +52,7 @@ def apply(name, g):
     m = re.search(r'<meta name="viewport"[^>]*>\n', text)
     if not m: raise SystemExit("%s: no viewport meta found" % name)
     text = text[:m.end()] + "\n".join(block) + "\n" + text[m.end():]
-    fx = os.path.join(KIT, "fixes", name + ".css")
+    fx = os.path.join(KIT, "fixes", name.replace("/", "+") + ".css")
     if os.path.exists(fx):
         fixes = "<!-- LM-FIXES:START -->\n<style id=\"lm-fixes\">\n" + read(fx).strip() + "\n</style>\n<!-- LM-FIXES:END -->\n"
         i = text.index("</head>")
