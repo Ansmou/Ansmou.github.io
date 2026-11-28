@@ -1,0 +1,12 @@
+{
+  "mute": true,
+  "homeStyle": "top:calc(8px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))",
+  "themeColor": "#eef4fb",
+  "description": "Play, discover and collect science words! Short experiments, stories and word games that build a friendly foundation for IGCSE Physics, ages 8-12.",
+  "leaveNote": "The discovery you are in will stop. Your collected words and stars are saved on this device.",
+  "savePrefixes": [
+    "physicsLab_",
+    "plabV2_"
+  ],
+  "ogImage": "https://ansmou.github.io/og.png"
+}

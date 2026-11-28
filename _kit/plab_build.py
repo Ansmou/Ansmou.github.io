@@ -5,7 +5,7 @@
 import os, re, subprocess, sys, time
 ROOT = r"C:\Users\ansar\Documents\Ansarmou git work"
 KIT = os.path.dirname(os.path.abspath(__file__))
-lab = os.path.join(ROOT, "physics-lab")
+lab = os.path.join(ROOT, "physics-lab", "classic")
 idx = os.path.join(lab, "index.html")
 raw = open(idx, "rb").read().decode("utf-8")
 nl = "\r\n" if "\r\n" in raw else "\n"
@@ -20,7 +20,7 @@ t = re.sub(r'(src="js/(?:core|map|simlib|engine)\.js)\?v=[^"]*"', lambda m: m.gr
 t = re.sub(r'(href="css/app\.css)\?v=[^"]*"', lambda m: m.group(1) + "?v=" + v + '"', t)
 open(idx, "wb").write(t.replace("\n", nl).encode("utf-8"))
 print("index.html: %d content files, version %s" % (len(files), v))
-subprocess.run([sys.executable, os.path.join(KIT, "apply_kit.py"), "physics-lab"], check=True)
+subprocess.run([sys.executable, os.path.join(KIT, "apply_kit.py"), "physics-lab/classic"], check=True)
 bad = 0
 for f in sorted(os.listdir(os.path.join(lab, "js"))):
     if f.endswith(".js"):

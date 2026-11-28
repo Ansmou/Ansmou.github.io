@@ -1,5 +1,5 @@
 /* Physics Lab "next" preview: headless checker for episode files.
-   node next_check.js ep-dt.js [ep-accel.js ...]        (files are in physics-lab/next/js)
+   node next_check.js ep-dt.js [ep-accel.js ...]        (files are in physics-lab/js)
    node next_check.js --all                              (every ep-*.js)
    Loads core, simlib, art, brain with browser stubs, then each episode file and:
      1. checks the episode's content (brain.js NEXT.checkEpisode)
@@ -7,7 +7,7 @@
         and fails on any exception, on text smaller than 17px, on a toy that never calls api.ran()  */
 'use strict';
 var fs=require('fs'),path=require('path'),vm=require('vm');
-var DIR=process.env.NEXT_JS||'C:/Users/ansar/Documents/Ansarmou git work/physics-lab/next/js';
+var DIR=process.env.NEXT_JS||'C:/Users/ansar/Documents/Ansarmou git work/physics-lab/js';
 var args=process.argv.slice(2),quiet=args.indexOf('--quiet')>-1;
 var files=args.filter(function(a){return a[0]!=='-';});
 if(args.indexOf('--all')>-1)files=fs.readdirSync(DIR).filter(function(f){return /^ep-.*\.js$/.test(f);});
