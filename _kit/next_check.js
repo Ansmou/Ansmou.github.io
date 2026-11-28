@@ -49,10 +49,15 @@ PL.ctx=stubCtx();
 var fails=0,total=0;
 function fail(m){fails++;console.log('  FAIL '+m);}
 
+/* load EVERY episode file first (in the order index.html uses), so a word from any chapter exists when another chapter is checked */
+var allEp=fs.readdirSync(DIR).filter(function(f){return /^ep-.*\.js$/.test(f);}).sort(),order=[],byFile={};
+try{var ih=fs.readFileSync(path.join(DIR,'..','index.html'),'utf8'),re=/js\/(ep-[^"'?]+\.js)/g,mm;while((mm=re.exec(ih)))if(allEp.indexOf(mm[1])>=0&&order.indexOf(mm[1])<0)order.push(mm[1]);}catch(e){}
+allEp.forEach(function(f){if(order.indexOf(f)<0)order.push(f);});
+order.forEach(function(f){var b0=NEXT.episodes.length;try{load(f);byFile[f]={eps:NEXT.episodes.slice(b0)};}catch(e){byFile[f]={err:e.message,eps:[]};}});
 files.forEach(function(f){
-  var before=NEXT.episodes.length;
-  try{load(f);}catch(e){fail(f+': could not load: '+e.message);return;}
-  NEXT.episodes.slice(before).forEach(function(d){
+  var bf=byFile[f];if(!bf){fail(f+': file not found in '+DIR);return;}
+  if(bf.err){fail(f+': could not load: '+bf.err);return;}
+  bf.eps.forEach(function(d){
     total++;if(!quiet)console.log('episode '+d.id+'  ('+f+')');
     var probs=NEXT.checkEpisode(d,PL.words);probs.forEach(fail);
     /* ---- the toy ---- */
